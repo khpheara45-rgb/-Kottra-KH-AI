@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kottra AI Clone - ប្រព័ន្ធកត់ត្រាសំឡេង និងបង្កើតរបាយការណ៍</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        /* Pulse Animation */
+        @keyframes pulse-custom {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        .animate-pulse-custom {
+            animation: pulse-custom 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navigation -->
+    <header class="border-b border-gray-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-gradient-to-tr from-cyan-500 to-blue-600 rounded-xl text-white shadow-lg shadow-cyan-500/20">
+                    <i data-lucide="mic" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">KOTTRA AI</h1>
+                    <p class="text-[10px] text-gray-400 tracking-wider">PREMIUM TRANSCRIBER</p>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+                <a href="#features" class="hover:text-cyan-400 transition">មុខងារពិសេស</a>
+                <a href="#how-it-works" class="hover:text-cyan-400 transition">របៀបប្រើប្រាស់</a>
+                <a href="#tool" class="px-4 py-2 bg-cyan-500/10 text-cyan-400 rounded-lg border border-cyan-500/20 hover:bg-cyan-500/20 transition">សាកល្បងឥតគិតថ្លៃ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+        
+        <!-- Hero Section -->
+        <section class="text-center my-10 md:my-16 max-w-3xl mx-auto">
+            <span class="px-3 py-1 text-xs font-semibold bg-cyan-500/10 text-cyan-400 rounded-full border border-cyan-500/20 inline-block mb-4">
+                ជំនាន់ថ្មី៖ គាំទ្រការ Upload ឯកសារធំៗគ្មានដែនកំណត់ និងបំប្លែងជារបាយការណ៍
+            </span>
+            <h2 class="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+                កត់ត្រារាល់ការសន្ទនា និងបំប្លែងជា <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">របាយការណ៍ផ្លូវការ</span>
+            </h2>
+            <p class="text-gray-400 text-base md:text-lg mb-8 leading-relaxed">
+                បំប្លែងសំឡេងនិយាយផ្ទាល់ ឬឯកសារសំឡេងដែលបានថតទុកស្រាប់ (ទោះបីធំ ឬវែងប៉ុណ្ណាក៏ដោយ) ទៅជាអក្សរយ៉ាងមានទំនុកចិត្ត ត្រឹមត្រូវតាមសំឡេងដើម ១០០% ដោយមិនបន្ថែមន័យលើស និងអាចបង្កើតជារបាយការណ៍ភ្លាមៗ។
+            </p>
+        </section>
+
+        <!-- Main Workspace (The Tool) -->
+        <section id="tool" class="bg-slate-900 border border-gray-800 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden mb-16">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+            
+            <!-- Tool Settings Banner -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <!-- Source selection -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-gray-800 flex flex-col justify-between">
+                    <label class="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                        <i data-lucide="settings" class="w-3.5 h-3.5 text-cyan-400"></i> ប្រភពសំឡេងបញ្ចូល
+                    </label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="btn-mode-record" onclick="switchInputMode('record')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition">
+                            <i data-lucide="mic" class="w-4 h-4"></i> និយាយផ្ទាល់
+                        </button>
+                        <button id="btn-mode-upload" onclick="switchInputMode('upload')" class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-gray-300 hover:bg-slate-700 transition">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Upload ឯកសារ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Target Language -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-gray-800">
+                    <label class="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                        <i data-lucide="languages" class="w-3.5 h-3.5 text-cyan-400"></i> ភាសាសម្រេច (Translation)
+                    </label>
+                    <select id="select-lang" class="w-full bg-slate-900 border border-gray-800 rounded-xl px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500">
+                        <option value="khmer">រក្សាទុកជាភាសាដើម (ខ្មែរ)</option>
+                        <option value="english">បកប្រែជាភាសា អង់គ្លេស (English)</option>
+                        <option value="chinese">បកប្រែជាភាសា ចិន (中文)</option>
+                        <option value="thai">បកប្រែជាភាសា ថៃ (ไทย)</option>
+                        <option value="french">បកប្រែជាភាសា បារាំង (Français)</option>
+                    </select>
+                </div>
+
+                <!-- Report Template Selection -->
+                <div class="bg-slate-950/60 p-4 rounded-2xl border border-gray-800">
+                    <label class="text-xs text-gray-400 mb-2 block flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i> ទម្រង់របាយការណ៍ស្វ័យប្រវត្ត
+                    </label>
+                    <select id="select-template" class="w-full bg-slate-900 border border-gray-800 rounded-xl px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-cyan-500">
+                        <option value="none">មិនបង្កើតរបាយការណ៍ (កត់ត្រាតែសំឡេង)</option>
+                        <option value="summary">របាយការណ៍សង្ខេបខ្លីខ្លឹម</option>
+                        <option value="meeting">កំណត់ហេតុកិច្ចប្រជុំផ្លូវការ (Meeting Minutes)</option>
+                        <option value="action_items">បញ្ជីការងារត្រូវបន្តធ្វើ (Action Items)</option>
+                        <option value="education">កត់ត្រាខ្លឹមសារមេរៀន (Study Notes)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Workspace Columns -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Left Column: Input and Control -->
+                <div class="flex flex-col gap-6">
+                    <!-- Audio Recorder Interface -->
+                    <div id="container-record" class="bg-slate-950/40 border border-gray-800/80 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[250px] relative">
+                        <div id="mic-status" class="absolute top-4 left-4 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gray-500" id="status-indicator"></span>
+                            <span class="text-xs text-gray-400" id="status-text">ឧបករណ៍រួចរាល់</span>
+                        </div>
+
+                        <!-- Timer display -->
+                        <div id="timer" class="text-3xl font-mono text-gray-400 mb-6 hidden">00:00</div>
+
+                        <!-- Mic Animation Circle -->
+                        <div id="visualizer-circle" class="w-24 h-24 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center mb-6 transition-all duration-300">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-lg">
+                                <i data-lucide="mic" id="mic-icon" class="w-8 h-8"></i>
+                            </div>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="flex flex-col items-center gap-3 w-full max-w-xs">
+                            <button id="btn-action-record" onclick="toggleRecording()" class="w-full py-3 px-6 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition flex items-center justify-center gap-2">
+                                <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                                <span>ចាប់ផ្ដើមកត់ត្រា</span>
+                            </button>
+                            <p class="text-xs text-gray-500 text-center">ចុចដើម្បីនិយាយផ្ទាល់តាមរយៈមីក្រូហ្វូន</p>
+                        </div>
+                    </div>
+
+                    <!-- Audio Upload Interface (Hidden by default) -->
+                    <div id="container-upload" class="bg-slate-950/40 border border-gray-800/80 rounded-2xl p-6 flex flex-col items-center justify-center min-h-[250px] hidden">
+                        <!-- Drag & Drop Zone -->
+                        <div id="drop-zone" class="w-full border-2 border-dashed border-gray-700 hover:border-cyan-500/60 rounded-xl p-8 flex flex-col items-center justify-center cursor-pointer transition bg-slate-900/30" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+                            <input type="file" id="file-input" accept="audio/*" class="hidden" onchange="handleFileSelect(event)">
+                            <div class="p-3 bg-slate-800 rounded-full text-cyan-400 mb-3">
+                                <i data-lucide="upload-cloud" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="text-sm font-semibold text-gray-200 mb-1">ទម្លាក់ឯកសារសំឡេងនៅទីនេះ</h3>
+                            <p class="text-xs text-gray-400 mb-4">ឬ ចុចស្វែងរកឯកសារក្នុងកុំព្យូទ័រ</p>
+                            <span class="text-[10px] text-cyan-400 font-semibold bg-cyan-500/10 px-2 py-1 rounded border border-cyan-500/20">គ្មានការកំណត់ទំហំឯកសារ (Unlimited Size Support)</span>
+                        </div>
+
+                        <!-- Selected File Info -->
+                        <div id="file-info" class="w-full mt-4 bg-slate-900/50 border border-gray-800 rounded-xl p-3 flex items-center justify-between hidden">
+                            <div class="flex items-center gap-2 overflow-hidden">
+                                <i data-lucide="music" class="w-4 h-4 text-cyan-400 flex-shrink-0"></i>
+                                <span id="file-name" class="text-xs text-gray-300 truncate font-mono">audio_file.mp3</span>
+                            </div>
+                            <button onclick="clearSelectedFile()" class="p-1 hover:bg-slate-800 rounded text-red-400">
+                                <i data-lucide="x" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Process Upload Button -->
+                        <button id="btn-process-file" onclick="processUploadedFile()" class="w-full mt-4 py-3 px-6 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-bold rounded-xl transition flex items-center justify-center gap-2 opacity-50 cursor-not-allowed" disabled>
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span>បំប្លែងសំឡេង និងបង្កើតរបាយការណ៍</span>
+                        </button>
+                    </div>
+
+                    <!-- Audio Preview Player (Appears when audio is ready) -->
+                    <div id="audio-preview-container" class="bg-slate-950/40 border border-gray-800/80 rounded-2xl p-4 hidden">
+                        <span class="text-xs text-gray-400 block mb-2">ស្ដាប់សំឡេងឡើងវិញ៖</span>
+                        <audio id="audio-player" controls class="w-full bg-slate-900 rounded-lg"></audio>
+                    </div>
+                </div>
+
+                <!-- Right Column: Transcribed Output & Report -->
+                <div class="flex flex-col gap-4">
+                    <!-- Result Box -->
+                    <div class="bg-slate-950/40 border border-gray-800/80 rounded-2xl p-5 flex flex-col flex-grow min-h-[300px]">
+                        <div class="flex items-center justify-between border-b border-gray-800 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="align-left" class="w-4 h-4 text-cyan-400"></i>
+                                <h3 class="text-sm font-semibold text-gray-200">អត្ថបទដែលបានកត់ត្រា</h3>
+                            </div>
+                            <!-- Actions -->
+                            <div class="flex items-center gap-1">
+                                <button onclick="copyToClipboard('transcription-output')" class="p-1.5 hover:bg-slate-800 rounded text-gray-400 hover:text-white transition" title="ចម្លងទុក">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                </button>
+                                <button id="btn-speak-text" onclick="speakOutputText()" class="p-1.5 hover:bg-slate-800 rounded text-gray-400 hover:text-white transition" title="អានឱ្យស្ដាប់">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Processing Loader with detailed steps and status -->
+                        <div id="transcribe-loading" class="hidden flex-grow flex flex-col items-center justify-center py-10 text-center">
+                            <div class="w-12 h-12 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+                            <p id="transcribe-status-title" class="text-sm text-cyan-400 font-medium">កំពុងអានឯកសារសំឡេង...</p>
+                            <p id="transcribe-status-detail" class="text-xs text-gray-500 mt-1 max-w-xs mx-auto">ឯកសារធំកំពុងត្រូវបានរៀបចំ និងបែងចែកដើម្បីកត់ត្រាឱ្យបានត្រឹមត្រូវបំផុត</p>
+                            
+                            <!-- Custom Progress Bar -->
+                            <div id="progress-bar-container" class="w-4/5 bg-slate-800 h-2 rounded-full mt-4 overflow-hidden hidden">
+                                <div id="progress-bar-fill" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-full w-0 transition-all duration-300"></div>
+                            </div>
+                            <span id="progress-text" class="text-xs text-cyan-500 font-mono mt-1.5 hidden">0%</span>
+                        </div>
+
+                        <!-- Output Area -->
+                        <div id="transcription-output" class="text-gray-300 text-sm leading-relaxed overflow-y-auto flex-grow h-[150px] whitespace-pre-wrap">
+                            រាល់ពាក្យពេចន៍ដែលអ្នកនិយាយផ្ទាល់ ឬកត់ត្រាចេញពីការ Upload នឹងបង្ហាញឡើងនៅទីនេះដោយស្វ័យប្រវត្ត...
+                        </div>
+
+                        <!-- Export Button Area for Transcription -->
+                        <div id="transcription-export-container" class="mt-4 pt-3 border-t border-gray-800/60 flex justify-end hidden">
+                            <!-- Custom Download Dropdown -->
+                            <div class="relative inline-block text-left">
+                                <button onclick="toggleDropdown('trans-download-dropdown')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl flex items-center gap-2 shadow-lg transition duration-200">
+                                    <i data-lucide="file-down" class="w-4.5 h-4.5"></i>
+                                    <span>ទាញយករក្សាទុក</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                                </button>
+                                
+                                <div id="trans-download-dropdown" class="hidden absolute right-0 bottom-full mb-2 w-64 rounded-2xl bg-slate-950 border border-gray-800 shadow-2xl p-2 z-50">
+                                    <button onclick="exportFile('docx', 'transcription-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-500 flex items-center justify-center font-bold">W</span>
+                                        <div>
+                                            <div class="font-semibold">Microsoft Word</div>
+                                            <div class="text-[10px] text-gray-500">(.docx)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('pdf', 'transcription-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center font-bold">PDF</span>
+                                        <div>
+                                            <div class="font-semibold">PDF Document</div>
+                                            <div class="text-[10px] text-gray-500">(.pdf)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('srt', 'transcription-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-yellow-600/10 text-yellow-500 flex items-center justify-center font-semibold text-xs">CC</span>
+                                        <div>
+                                            <div class="font-semibold">Subtitles</div>
+                                            <div class="text-[10px] text-gray-500">(.srt)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('txt', 'transcription-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-gray-600/10 text-gray-400 flex items-center justify-center">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        </span>
+                                        <div>
+                                            <div class="font-semibold">Text File</div>
+                                            <div class="text-[10px] text-gray-500">(.txt)</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- AI Report Box (Conditional display) -->
+                    <div id="report-card" class="bg-slate-950/60 border border-cyan-500/20 rounded-2xl p-5 flex flex-col min-h-[200px] hidden">
+                        <div class="flex items-center justify-between border-b border-gray-800 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
+                                <h3 class="text-sm font-semibold text-cyan-400">របាយការណ៍ / សេចក្ដីសង្ខេប AI</h3>
+                            </div>
+                            <button onclick="copyToClipboard('report-output')" class="p-1.5 hover:bg-slate-800 rounded text-gray-400 hover:text-white transition" title="ចម្លងទុក">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Loader for report -->
+                        <div id="report-loading" class="hidden py-8 flex flex-col items-center justify-center">
+                            <div class="flex gap-1 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.1s"></span>
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.2s"></span>
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-bounce" style="animation-delay: 0.3s"></span>
+                            </div>
+                            <p class="text-xs text-gray-400">កំពុងវិភាគបង្កើតរបាយការណ៍...</p>
+                        </div>
+
+                        <!-- Report Output Area -->
+                        <div id="report-output" class="text-gray-300 text-sm leading-relaxed overflow-y-auto max-h-[250px] whitespace-pre-wrap">
+                            របាយការណ៍វិភាគលម្អិតនឹងត្រូវបានចងក្រងនៅទីនេះ...
+                        </div>
+
+                        <!-- Export Button Area for Report -->
+                        <div id="report-export-container" class="mt-4 pt-3 border-t border-gray-800/60 flex justify-end hidden">
+                            <!-- Custom Download Dropdown -->
+                            <div class="relative inline-block text-left">
+                                <button onclick="toggleDropdown('report-download-dropdown')" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm rounded-xl flex items-center gap-2 shadow-lg transition duration-200">
+                                    <i data-lucide="file-down" class="w-4.5 h-4.5"></i>
+                                    <span>ទាញយករបាយការណ៍</span>
+                                    <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i>
+                                </button>
+                                
+                                <div id="report-download-dropdown" class="hidden absolute right-0 bottom-full mb-2 w-64 rounded-2xl bg-slate-950 border border-gray-800 shadow-2xl p-2 z-50">
+                                    <button onclick="exportFile('docx', 'report-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-blue-600/10 text-blue-500 flex items-center justify-center font-bold">W</span>
+                                        <div>
+                                            <div class="font-semibold">Microsoft Word</div>
+                                            <div class="text-[10px] text-gray-500">(.docx)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('pdf', 'report-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-red-600/10 text-red-500 flex items-center justify-center font-bold">PDF</span>
+                                        <div>
+                                            <div class="font-semibold">PDF Document</div>
+                                            <div class="text-[10px] text-gray-500">(.pdf)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('srt', 'report-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-yellow-600/10 text-yellow-500 flex items-center justify-center font-semibold text-xs">CC</span>
+                                        <div>
+                                            <div class="font-semibold">Subtitles</div>
+                                            <div class="text-[10px] text-gray-500">(.srt)</div>
+                                        </div>
+                                    </button>
+                                    <button onclick="exportFile('txt', 'report-output')" class="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-slate-900 rounded-xl transition text-left text-xs text-gray-300 hover:text-white">
+                                        <span class="w-8 h-8 rounded-lg bg-gray-600/10 text-gray-400 flex items-center justify-center">
+                                            <i data-lucide="file-text" class="w-4 h-4"></i>
+                                        </span>
+                                        <div>
+                                            <div class="font-semibold">Text File</div>
+                                            <div class="text-[10px] text-gray-500">(.txt)</div>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Information / Feature Section -->
+        <section id="features" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="p-6 bg-slate-900/50 border border-gray-800 rounded-2xl hover:border-cyan-500/30 transition">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-200">គ្មានការលម្អៀង ឬបន្ថែមន័យ</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    ម៉ូដែល AI ត្រូវបានកំណត់យ៉ាងតឹងរ៉ឹងក្នុងការចម្លងសំឡេងឱ្យដូចនឹងការនិយាយពិតៗ ដោយមិនបន្ថែមគំនិត ឬការកែប្រែន័យឡើយ។
+                </p>
+            </div>
+            
+            <div class="p-6 bg-slate-900/50 border border-gray-800 rounded-2xl hover:border-cyan-500/30 transition">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-200">បំប្លែងជារបាយការណ៍ភ្លាមៗ</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    សន្សំសំចៃពេលវេលាដោយការបំប្លែងទិន្នន័យសំឡេងដែលវែងអន្លាយ ឱ្យទៅជារបាយការណ៍សង្ខេប ឬកំណត់ហេតុកិច្ចប្រជុំផ្លូវការក្នុងពេល ១ នាទី។
+                </p>
+            </div>
+
+            <div class="p-6 bg-slate-900/50 border border-gray-800 rounded-2xl hover:border-cyan-500/30 transition">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-4">
+                    <i data-lucide="globe-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2 text-gray-200">គាំទ្រពហុភាសា និងការបកប្រែ</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    មិនត្រឹមតែភាសាខ្មែរទេ អ្នកអាចនិយាយ ឬ Upload សំឡេងជាភាសាផ្សេងៗ ហើយបកប្រែមកជាភាសាខ្មែរ ឬភាសាដទៃទៀតបានភ្លាមៗ។
+                </p>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="border-t border-gray-800 pt-16 mb-16">
+            <h3 class="text-2xl font-bold text-center mb-12">ដំណើរការការងារដ៏ងាយស្រួល ៣ ជំហាន</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 border border-gray-700 flex items-center justify-center text-lg font-bold text-cyan-400 mb-4">១</div>
+                    <h4 class="font-semibold text-base mb-2">បញ្ចូលសំឡេង</h4>
+                    <p class="text-gray-400 text-xs px-4">ជ្រើសរើសការនិយាយផ្ទាល់តាមមីក្រូហ្វូន ឬទាញទម្លាក់ឯកសារសំឡេងដែលថតស្រាប់បញ្ចូលក្នុងប្រព័ន្ធ。</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 border border-gray-700 flex items-center justify-center text-lg font-bold text-cyan-400 mb-4">២</div>
+                    <h4 class="font-semibold text-base mb-2">កំណត់គោលដៅ AI</h4>
+                    <p class="text-gray-400 text-xs px-4">ជ្រើសរើសទម្រង់នៃការចម្លង ដូចជាការបកប្រែភាសា និងជ្រើសរើសម៉ូដែលគំរូរៀបចំរបាយការណ៍ការងារ。</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 border border-gray-700 flex items-center justify-center text-lg font-bold text-cyan-400 mb-4">៣</div>
+                    <h4 class="font-semibold text-base mb-2">ទទួលបានលទ្ធផល និងទាញយក</h4>
+                    <p class="text-gray-400 text-xs px-4">ចម្លងអត្ថបទដែលកត់ត្រារួច ឬទាញយករបាយការណ៍វិភាគ ដើម្បីប្រើប្រាស់ក្នុងកិច្ចការងារប្រចាំថ្ងៃ。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Alert Modal (No browser alert) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-slate-900 border border-gray-800 rounded-3xl p-6 max-w-md w-full mx-4 shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+                <i data-lucide="info" class="w-6 h-6"></i>
+            </div>
+            <h3 id="modal-title" class="text-lg font-bold mb-2 text-white">ចំណងជើងសារ</h3>
+            <p id="modal-body" class="text-sm text-gray-400 mb-6 leading-relaxed">ខ្លឹមសារសារនឹងបង្ហាញនៅទីនេះ...</p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl transition text-sm">
+                    យល់ព្រម
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-800 bg-slate-950 py-8">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <p>© 2026 កត់ត្រា KOTTRA AI Clone. រក្សាសិទ្ធិគ្រប់យ៉ាងដោយយុវជនបច្ចេកវិទ្យាកម្ពុជា លោក ចេង ភារ៉ា​ ។</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:underline">គោលការណ៍ឯកជនភាព</a>
+                <a href="#" class="hover:underline">លក្ខខណ្ឌប្រើប្រាស់</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // System Constants / Key Variables
+        const apiKey = ""; // Will be processed by environment
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+        let selectedFile = null;
+        let recordingTimer;
+        let recordingSeconds = 0;
+        let audioBlob = null;
+        let activeInputMode = 'record'; // 'record' or 'upload'
+
+        // Switch Input Mode
+        function switchInputMode(mode) {
+            activeInputMode = mode;
+            const btnRecord = document.getElementById('btn-mode-record');
+            const btnUpload = document.getElementById('btn-mode-upload');
+            const containerRecord = document.getElementById('container-record');
+            const containerUpload = document.getElementById('container-upload');
+
+            if (mode === 'record') {
+                btnRecord.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition";
+                btnUpload.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-gray-300 hover:bg-slate-700 transition";
+                containerRecord.classList.remove('hidden');
+                containerUpload.classList.add('hidden');
+            } else {
+                btnUpload.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition";
+                btnRecord.className = "flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold bg-slate-800 text-gray-300 hover:bg-slate-700 transition";
+                containerUpload.classList.remove('hidden');
+                containerRecord.classList.add('hidden');
+            }
+        }
+
+        // Custom Modal Control
+        function showModal(title, body) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-body').innerText = body;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // Dropdown Control
+        function toggleDropdown(dropdownId) {
+            const dropdown = document.getElementById(dropdownId);
+            const isHidden = dropdown.classList.contains('hidden');
+            
+            // Hide all dropdowns first
+            document.querySelectorAll('[id$="-dropdown"]').forEach(el => el.classList.add('hidden'));
+            
+            if (isHidden) {
+                dropdown.classList.remove('hidden');
+            }
+        }
+
+        // Close dropdowns when clicking outside
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.relative')) {
+                document.querySelectorAll('[id$="-dropdown"]').forEach(el => el.classList.add('hidden'));
+            }
+        });
+
+        // Timer Utilities
+        function startTimer() {
+            recordingSeconds = 0;
+            const timerEl = document.getElementById('timer');
+            timerEl.classList.remove('hidden');
+            timerEl.innerText = "00:00";
+            
+            recordingTimer = setInterval(() => {
+                recordingSeconds++;
+                const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+                const secs = String(recordingSeconds % 60).padStart(2, '0');
+                timerEl.innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        // Stop timer
+        function stopTimer() {
+            clearInterval(recordingTimer);
+            document.getElementById('timer').classList.add('hidden');
+        }
+
+        // Toggle Sound Recording Process
+        async function toggleRecording() {
+            if (!isRecording) {
+                // Start Recording
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showModal("កំហុសឧបករណ៍", "កម្មវិធីរុករក (Browser) របស់អ្នកមិនគាំទ្រ ឬមិនទាន់អនុញ្ញាតឱ្យប្រើប្រាស់មីក្រូហ្វូនឡើយ។");
+                    return;
+                }
+
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = async () => {
+                        audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const audioUrl = URL.createObjectURL(audioBlob);
+                        document.getElementById('audio-player').src = audioUrl;
+                        document.getElementById('audio-preview-container').classList.remove('hidden');
+                        
+                        // Process with Gemini AI automatically after recording finishes
+                        processAudio(audioBlob);
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    
+                    // UI State Update
+                    document.getElementById('visualizer-circle').classList.add('animate-pulse-custom', 'bg-red-500/10', 'border-red-500/40');
+                    document.getElementById('status-indicator').className = "w-2.5 h-2.5 rounded-full bg-red-500";
+                    document.getElementById('status-text').innerText = "កំពុងកត់ត្រាសំឡេង...";
+                    document.getElementById('btn-action-record').className = "w-full py-3 px-6 bg-red-500 hover:bg-red-400 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2";
+                    document.getElementById('btn-action-record').innerHTML = '<i data-lucide="square" class="w-5 h-5 fill-current"></i><span>បញ្ឈប់ការកត់ត្រា</span>';
+                    lucide.createIcons();
+
+                    startTimer();
+                } catch (err) {
+                    showModal("កំហុសការតភ្ជាប់", "មិនអាចភ្ជាប់ទៅកាន់មីក្រូហ្វូនរបស់អ្នកបានឡើយ៖ " + err.message);
+                }
+            } else {
+                // Stop Recording
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+
+                // Reset UI State
+                document.getElementById('visualizer-circle').classList.remove('animate-pulse-custom', 'bg-red-500/10', 'border-red-500/40');
+                document.getElementById('status-indicator').className = "w-2.5 h-2.5 rounded-full bg-gray-500";
+                document.getElementById('status-text').innerText = "ឧបករណ៍រួចរាល់";
+                document.getElementById('btn-action-record').className = "w-full py-3 px-6 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2";
+                document.getElementById('btn-action-record').innerHTML = '<i data-lucide="play" class="w-5 h-5 fill-current"></i><span>ចាប់ផ្ដើមកត់ត្រា</span>';
+                lucide.createIcons();
+
+                stopTimer();
+            }
+        }
+
+        // File Drag & Drop Handlers
+        const dropZone = document.getElementById('drop-zone');
+        
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-cyan-400', 'bg-slate-900/60');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-cyan-400', 'bg-slate-900/60');
+        });
+
+        dropZone.addEventListener('click', () => {
+            document.getElementById('file-input').click();
+        });
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                processFileSelection(files[0]);
+            }
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            dropZone.classList.remove('border-cyan-400', 'bg-slate-900/60');
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('audio/')) {
+                processFileSelection(files[0]);
+            } else {
+                showModal("ទម្រង់ឯកសារមិនត្រឹមត្រូវ", "សូមជ្រើសរើសតែប្រភេទឯកសារសំឡេងតែប៉ុណ្ណោះ (MP3, WAV, M4A...)។");
+            }
+        }
+
+        function processFileSelection(file) {
+            // No strict 20MB file size limit now!
+            selectedFile = file;
+            document.getElementById('file-name').innerText = file.name + ` (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
+            document.getElementById('file-info').classList.remove('hidden');
+            
+            // Enable Process button
+            const processBtn = document.getElementById('btn-process-file');
+            processBtn.disabled = false;
+            processBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            processBtn.classList.add('bg-cyan-500', 'text-slate-950', 'hover:bg-cyan-400');
+
+            // Setup preview
+            const audioUrl = URL.createObjectURL(file);
+            document.getElementById('audio-player').src = audioUrl;
+            document.getElementById('audio-preview-container').classList.remove('hidden');
+        }
+
+        function clearSelectedFile() {
+            selectedFile = null;
+            document.getElementById('file-info').classList.add('hidden');
+            document.getElementById('file-input').value = '';
+            document.getElementById('audio-preview-container').classList.add('hidden');
+            
+            const processBtn = document.getElementById('btn-process-file');
+            processBtn.disabled = true;
+            processBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            processBtn.classList.remove('bg-cyan-500', 'text-slate-950', 'hover:bg-cyan-400');
+        }
+
+        function processUploadedFile() {
+            if (!selectedFile) return;
+            processAudio(selectedFile);
+        }
+
+        // Helper: Slice Audio Buffer into multiple smaller chunks (e.g. 180 seconds each)
+        function sliceAudioBuffer(audioBuffer, startSeconds, durationSeconds) {
+            const sampleRate = audioBuffer.sampleRate;
+            const startOffset = Math.floor(startSeconds * sampleRate);
+            const endOffset = Math.floor(Math.min((startSeconds + durationSeconds) * sampleRate, audioBuffer.length));
+            const frameCount = endOffset - startOffset;
+            
+            if (frameCount <= 0) return null;
+            
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const newBuffer = ctx.createBuffer(audioBuffer.numberOfChannels, frameCount, sampleRate);
+            
+            for (let channel = 0; channel < audioBuffer.numberOfChannels; channel++) {
+                const channelData = audioBuffer.getChannelData(channel);
+                const subData = channelData.subarray(startOffset, endOffset);
+                newBuffer.copyToChannel(subData, channel);
+            }
+            
+            return newBuffer;
+        }
+
+        // Helper: Convert Audio Buffer to WAV format Blob
+        function bufferToWav(buffer) {
+            let numOfChan = buffer.numberOfChannels,
+                sampleRate = buffer.sampleRate,
+                format = 1, // PCM
+                bitDepth = 16,
+                result;
+            
+            let resultBuffer;
+            if (numOfChan === 2) {
+                resultBuffer = interleave(buffer.getChannelData(0), buffer.getChannelData(1));
+            } else {
+                resultBuffer = buffer.getChannelData(0);
+            }
+            
+            let bufferArr = new ArrayBuffer(44 + resultBuffer.length * 2);
+            let view = new DataView(bufferArr);
+            
+            /* RIFF identifier */
+            writeString(view, 0, 'RIFF');
+            /* file length */
+            view.setUint32(4, 36 + resultBuffer.length * 2, true);
+            /* RIFF type */
+            writeString(view, 8, 'WAVE');
+            /* format chunk identifier */
+            writeString(view, 12, 'fmt ');
+            /* format chunk length */
+            view.setUint32(16, 16, true);
+            /* sample format (raw) */
+            view.setUint16(20, format, true);
+            /* channel count */
+            view.setUint16(22, numOfChan, true);
+            /* sample rate */
+            view.setUint32(24, sampleRate, true);
+            /* byte rate (sample rate * block align) */
+            view.setUint32(28, sampleRate * numOfChan * 2, true);
+            /* block align (channel count * bytes per sample) */
+            view.setUint16(32, numOfChan * 2, true);
+            /* bits per sample */
+            view.setUint16(34, bitDepth, true);
+            /* data chunk identifier */
+            writeString(view, 36, 'data');
+            /* data chunk length */
+            view.setUint32(40, resultBuffer.length * 2, true);
+            
+            floatTo16BitPCM(view, 44, resultBuffer);
+            
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        function interleave(inputL, inputR) {
+            let length = inputL.length + inputR.length;
+            let result = new Float32Array(length);
+            let index = 0, inputIndex = 0;
+            while (index < length) {
+                result[index++] = inputL[inputIndex];
+                result[index++] = inputR[inputIndex];
+                inputIndex++;
+            }
+            return result;
+        }
+
+        function floatTo16BitPCM(output, offset, input) {
+            for (let i = 0; i < input.length; i++, offset += 2) {
+                let s = Math.max(-1, Math.min(1, input[i]));
+                output.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+            }
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        // Main Audio Processing function (Supports files of any size through automatic slicing)
+        async function processAudio(audioSourceBlob) {
+            const transcribeLoading = document.getElementById('transcribe-loading');
+            const transcriptionOutput = document.getElementById('transcription-output');
+            const statusTitle = document.getElementById('transcribe-status-title');
+            const statusDetail = document.getElementById('transcribe-status-detail');
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            const progressBarFill = document.getElementById('progress-bar-fill');
+            const progressText = document.getElementById('progress-text');
+
+            // Hide download containers before processing
+            document.getElementById('transcription-export-container').classList.add('hidden');
+            document.getElementById('report-export-container').classList.add('hidden');
+
+            transcribeLoading.classList.remove('hidden');
+            transcriptionOutput.classList.add('hidden');
+            
+            // Manage Report UI
+            const selectTemplate = document.getElementById('select-template').value;
+            const reportCard = document.getElementById('report-card');
+            const reportLoading = document.getElementById('report-loading');
+            const reportOutput = document.getElementById('report-output');
+
+            if (selectTemplate !== 'none') {
+                reportCard.classList.remove('hidden');
+                reportLoading.classList.remove('hidden');
+                reportOutput.classList.add('hidden');
+            } else {
+                reportCard.classList.add('hidden');
+            }
+
+            statusTitle.innerText = "កំពុងអាន និងវិភាគឯកសារសំឡេង...";
+            statusDetail.innerText = "កំពុងបំប្លែងឯកសារសំឡេងទៅជាប្រព័ន្ធរលកសំឡេង الرقمية...";
+            progressBarContainer.classList.add('hidden');
+            progressText.classList.add('hidden');
+
+            try {
+                // Initialize Web Audio Context to Decode any size audio file
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const arrayBuffer = await audioSourceBlob.arrayBuffer();
+                
+                statusTitle.innerText = "កំពុងឌិកូដសំឡេង (Decoding Audio)...";
+                statusDetail.innerText = "ដំណើរការនេះអាចប្រើពេលបន្តិចបន្តួចអាស្រ័យលើទំហំនិងប្រវែងសំឡេង";
+                
+                const decodedBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+                const totalDuration = decodedBuffer.duration; // in seconds
+                
+                // Define Slicing Configuration (e.g. 180 seconds / 3 minutes per chunk)
+                const chunkSizeLimit = 180; 
+                const totalChunks = Math.ceil(totalDuration / chunkSizeLimit);
+                
+                progressBarContainer.classList.remove('hidden');
+                progressText.classList.remove('hidden');
+                
+                let combinedTranscribedText = "";
+
+                // Sequentially process each audio chunk
+                for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+                    const startSec = chunkIndex * chunkSizeLimit;
+                    const progressPercent = Math.round((chunkIndex / totalChunks) * 100);
+                    
+                    statusTitle.innerText = `កំពុងកត់ត្រា៖ ផ្នែកទី ${chunkIndex + 1} នៃ ${totalChunks}...`;
+                    statusDetail.innerText = `កំពុងវិភាគរលកសំឡេងពីវិនាទីទី ${Math.round(startSec)} ដល់ ${Math.round(Math.min(startSec + chunkSizeLimit, totalDuration))} វិនាទី`;
+                    progressBarFill.style.width = `${progressPercent}%`;
+                    progressText.innerText = `${progressPercent}%`;
+
+                    // Slice audio buffer
+                    const slicedBuffer = sliceAudioBuffer(decodedBuffer, startSec, chunkSizeLimit);
+                    if (!slicedBuffer) continue;
+
+                    // Convert slice to WAV blob
+                    const wavBlob = bufferToWav(slicedBuffer);
+                    const chunkBase64 = await new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.readAsDataURL(wavBlob);
+                        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+                    });
+
+                    // Target Language Instruction setup
+                    const targetLanguage = document.getElementById('select-lang').value;
+                    let systemPrompt = "You are a highly precise audio transcription expert. " +
+                                      "Your primary task is to transcribe the audio content exactly as spoken. " +
+                                      "Do not summarize, embellish, or add any extra content. " +
+                                      "Provide a direct word-for-word translation/transcription.";
+
+                    if (targetLanguage !== 'khmer') {
+                        systemPrompt += ` Translate the transcribed text directly and accurately into ${targetLanguage} language. Keep the original style.`;
+                    } else {
+                        systemPrompt += " Output strictly in Khmer matching the spoken words.";
+                    }
+
+                    const payload = {
+                        contents: [
+                            {
+                                parts: [
+                                    { text: "Transcribe this audio slice precisely. Keep all details intact." },
+                                    {
+                                        inlineData: {
+                                            mimeType: "audio/wav",
+                                            data: chunkBase64
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        }
+                    };
+
+                    // Send chunk to Gemini
+                    const chunkText = await callGeminiWithRetry(payload);
+                    if (chunkText) {
+                        combinedTranscribedText += chunkText + "\n";
+                    }
+                }
+
+                // Complete progress display
+                progressBarFill.style.width = `100%`;
+                progressText.innerText = `100%`;
+
+                // Display final transcription
+                transcribeLoading.classList.add('hidden');
+                transcriptionOutput.classList.remove('hidden');
+                transcriptionOutput.innerText = combinedTranscribedText.trim() || "មិនអាចបំប្លែងខ្លឹមសារសំឡេងបានឡើយ។ សូមព្យាយាមម្ដងទៀត។";
+                
+                // Show Download Button for Transcription
+                if (combinedTranscribedText.trim()) {
+                    document.getElementById('transcription-export-container').classList.remove('hidden');
+                }
+
+                // Generate AI report based on total combined text
+                if (selectTemplate !== 'none' && combinedTranscribedText.trim()) {
+                    await generateAIReport(combinedTranscribedText, selectTemplate);
+                }
+
+            } catch (error) {
+                transcribeLoading.classList.add('hidden');
+                transcriptionOutput.classList.remove('hidden');
+                transcriptionOutput.innerText = "មានបញ្ហាក្នុងការអាន និងបំប្លែងឯកសារសំឡេង៖ " + error.message;
+                if (selectTemplate !== 'none') {
+                    reportLoading.classList.add('hidden');
+                    reportCard.classList.add('hidden');
+                }
+            }
+        }
+
+        // Generate AI Report from Transcribed Text
+        async function generateAIReport(text, templateType) {
+            const reportLoading = document.getElementById('report-loading');
+            const reportOutput = document.getElementById('report-output');
+
+            let templateInstruction = "";
+            switch (templateType) {
+                case 'summary':
+                    templateInstruction = "បង្កើតរបាយការណ៍សង្ខេបខ្លីខ្លឹម បង្ហាញពីចំណុចស្នូល គំនិតសំខាន់ៗដែលបានលើកឡើង។";
+                    break;
+                case 'meeting':
+                    templateInstruction = "ចងក្រងជាកំណត់ហេតុកិច្ចប្រជុំផ្លូវការ (Meeting Minutes) ដោយបែងចែកជា គោលបំណង ខ្លឹមសារពិភាក្សា និងការសម្រេចចិត្ត។";
+                    break;
+                case 'action_items':
+                    templateInstruction = "ស្រង់ចេញនូវបញ្ជីការងារត្រូវបន្តអនុវត្ត (Action Items) ឱ្យបានច្បាស់លាស់ ដោយបញ្ជាក់ពីអ្នកទទួលខុសត្រូវ (បើមាន)។";
+                    break;
+                case 'education':
+                    templateInstruction = "រៀបចំជាខ្លឹមសារមេរៀនសង្ខេបសម្រាប់រៀនសូត្រ (Study Notes) ដោយបែងចែកជាក្បាលដីកា និងចំណុចសំខាន់ៗ។";
+                    break;
+            }
+
+            const systemPrompt = `You are an executive administrative assistant. Based on the following transcribed text, write a professional report in Khmer using clean markdown formatting. Direct instruction: ${templateInstruction}`;
+
+            const payload = {
+                contents: [
+                    {
+                        parts: [
+                            { text: `Transcribed Text:\n\n${text}\n\nGenerate the professional report now based on the instructions.` }
+                        ]
+                    }
+                ],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            try {
+                const reportResult = await callGeminiWithRetry(payload);
+                reportLoading.classList.add('hidden');
+                reportOutput.classList.remove('hidden');
+                reportOutput.innerText = reportResult || "មិនអាចបង្កើតរបាយការណ៍បានឡើយ។";
+                
+                // Show Download Button for Report
+                if (reportResult) {
+                    document.getElementById('report-export-container').classList.remove('hidden');
+                }
+            } catch (err) {
+                reportLoading.classList.add('hidden');
+                reportOutput.classList.remove('hidden');
+                reportOutput.innerText = "បរាជ័យក្នុងការបង្កើតរបាយការណ៍ AI៖ " + err.message;
+            }
+        }
+
+        // Custom Gemini API Call with Exponential Backoff (5 attempts)
+        async function callGeminiWithRetry(payload, maxRetries = 5) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    }
+                } catch (e) {
+                    // Failures allowed, will retry
+                }
+
+                // Exponential backoff delay
+                const delay = Math.pow(2, i) * 1000;
+                await new Promise(resolve => setTimeout(resolve, delay));
+            }
+
+            throw new Error("ការតភ្ជាប់ទៅកាន់ប្រព័ន្ធ AI ត្រូវបានដាច់ ឬលើសកំណត់។ សូមសាកល្បងម្ដងទៀត។");
+        }
+
+        // Copy Text utility
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if (text.trim() === "" || text.startsWith("រាល់ពាក្យពេចន៍") || text.startsWith("របាយការណ៍វិភាគ")) {
+                showModal("គ្មានទិន្នន័យ", "គ្មានខ្លឹមសារដើម្បីចម្លងទុកឡើយ។");
+                return;
+            }
+
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showModal("ជោគជ័យ", "អត្ថបទត្រូវបានចម្លងទៅកាន់ក្តារតម្បៀតស្នូល (Clipboard) រួចរាល់។");
+        }
+
+        // EXPORT LOGIC (Word, PDF, SRT, TXT)
+        function exportFile(format, elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if (!text || text.trim() === "" || text.startsWith("រាល់ពាក្យពេចន៍") || text.startsWith("របាយការណ៍វិភាគ")) {
+                showModal("គ្មានខ្លឹមសារ", "គ្មានទិន្នន័យដើម្បីនាំចេញឡើយ។");
+                return;
+            }
+
+            const dateStr = new Date().toISOString().slice(0,10);
+            const title = elementId === 'report-output' ? "Kottra_AI_Report" : "Kottra_AI_Transcription";
+            const filename = `${title}_${dateStr}.${format}`;
+
+            switch (format) {
+                case 'txt':
+                    downloadTxt(filename, text);
+                    break;
+                case 'srt':
+                    downloadSrt(filename, text);
+                    break;
+                case 'docx':
+                    downloadDocx(filename, text, elementId === 'report-output' ? "របាយការណ៍សង្ខេប AI" : "អត្ថបទកត់ត្រាសំឡេង");
+                    break;
+                case 'pdf':
+                    downloadPdf(elementId === 'report-output' ? "របាយការណ៍សង្ខេប AI" : "អត្ថបទកត់ត្រាសំឡេង", text);
+                    break;
+            }
+        }
+
+        function downloadTxt(filename, text) {
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
+        function downloadSrt(filename, text) {
+            // Segment lines by sentences or clause markers to mock timing intervals
+            const sentences = text.split(/[.!?។\n]/).filter(s => s.trim().length > 0);
+            let srtContent = "";
+            let currentTime = 0;
+
+            sentences.forEach((sentence, idx) => {
+                const duration = Math.min(Math.max(sentence.length * 0.1, 3), 7); // Calculate duration based on text length
+                const startTimeStr = formatSrtTime(currentTime);
+                currentTime += duration;
+                const endTimeStr = formatSrtTime(currentTime);
+
+                srtContent += `${idx + 1}\n${startTimeStr} --> ${endTimeStr}\n${sentence.trim()}\n\n`;
+            });
+
+            const blob = new Blob([srtContent], { type: 'text/srt;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
+        function formatSrtTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+            const mins = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+            const secs = Math.floor(totalSeconds % 60).toString().padStart(2, '0');
+            const ms = Math.floor((totalSeconds % 1) * 1000).toString().padStart(3, '0');
+            return `${hrs}:${mins}:${secs},${ms}`;
+        }
+
+        // Download docx
+        function downloadDocx(filename, text, docTitle) {
+            // Create XML structure readable by Word (rich text format trick)
+            const html = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <title>${docTitle}</title>
+                    <style>
+                        body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333333; padding: 20px; }
+                        h2 { color: #4f46e5; border-bottom: 1px solid #e5e7eb; padding-bottom: 8px; font-size: 18pt; }
+                        p { font-size: 11pt; white-space: pre-wrap; margin-top: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <h2>${docTitle}</h2>
+                    <p>${text.replace(/\n/g, '<br>')}</p>
+                </body>
+                </html>
+            `;
+            const blob = new Blob(['\ufeff' + html], { type: 'application/msword;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
+        function downloadPdf(docTitle, text) {
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>${docTitle}</title>
+                    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        body { font-family: 'Kantumruy Pro', sans-serif; padding: 40px; line-height: 1.8; color: #1f2937; background-color: #ffffff; }
+                        h1 { color: #4f46e5; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; font-size: 24px; margin-bottom: 20px; }
+                        p { font-size: 14px; white-space: pre-wrap; color: #374151; }
+                        @media print {
+                            body { padding: 0; }
+                            @page { size: auto; margin: 20mm; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>${docTitle}</h1>
+                    <p>${text.replace(/\n/g, '<br>')}</p>
+                    <script>
+                        setTimeout(() => {
+                            window.print();
+                            window.close();
+                        }, 500);
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Text-to-Speech Output Text using Browser Synthesis
+        function speakOutputText() {
+            const text = document.getElementById('transcription-output').innerText;
+            if (text.trim() === "" || text.startsWith("រាល់ពាក្យពេចន៍")) {
+                showModal("គ្មានទិន្នន័យ", "គ្មានខ្លឹមសារដើម្បីអានឡើយ។");
+                return;
+            }
+
+            if ('speechSynthesis' in window) {
+                // Cancel active speaking
+                if (window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    document.getElementById('btn-speak-text').innerHTML = '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+                    lucide.createIcons();
+                    return;
+                }
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                // Try setting Language voice if available
+                utterance.lang = document.getElementById('select-lang').value === 'khmer' ? 'km-KH' : 'en-US';
+                
+                utterance.onend = () => {
+                    document.getElementById('btn-speak-text').innerHTML = '<i data-lucide="volume-2" class="w-4 h-4"></i>';
+                    lucide.createIcons();
+                };
+
+                document.getElementById('btn-speak-text').innerHTML = '<i data-lucide="volume-x" class="w-4 h-4 text-red-400"></i>';
+                lucide.createIcons();
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showModal("មិនគាំទ្រ", "កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការអានអត្ថបទជាសំឡេងឡើយ។");
+            }
+        }
+    </script>
+</body>
+</html>
